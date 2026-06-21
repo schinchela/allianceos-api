@@ -1,0 +1,64 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  "name": "allianceos-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-14",
+
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./public"
+  },
+
+  "observability": {
+    "enabled": true
+  },
+
+  "upload_source_maps": true,
+
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "allianceos-platform",
+      "database_id": "45476ac4-97d4-45f7-a86f-d8be6f6d92f7"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "STORAGE_BUCKET",
+      "bucket_name": "allianceos-storage"
+    }
+  ],
+
+  "vars": {
+    "JWT_SECRET": "local-dev-change-this-later"
+  }
+
+  /**
+   * Smart Placement
+   * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
+   */
+  // "placement": {
+  //   "mode": "smart"
+  // }
+
+  /**
+   * Service Bindings
+   * https://developers.cloudflare.com/workers/runtime-apis/bindings/
+   */
+  // "services": [
+  //   {
+  //     "binding": "MY_SERVICE",
+  //     "service": "my-service"
+  //   }
+  // ]
+}
