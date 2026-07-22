@@ -282,4 +282,4 @@ export class TrainingService {
 
     return Number(row?.count || 0);
   }
-}
+} 

@@ -1,0 +1,1 @@
+export { coreDocumentRoutes } from "./routes/document.routes";

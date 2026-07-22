@@ -1,0 +1,1 @@
+export { attachmentRoutes } from "./routes/attachment.routes";

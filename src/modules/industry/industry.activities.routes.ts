@@ -14,24 +14,37 @@ app.get("/", authMiddleware, async (c) => {
         id,
         association_id,
         industry_subcategory_id,
-        activity_code,
-        activity_name,
+        COALESCE(activity_code, code) AS activity_code,
+        COALESCE(activity_name, name) AS activity_name,
+        COALESCE(code, activity_code) AS code,
+        COALESCE(name, activity_name) AS name,
         description,
         is_active,
         sort_order,
         created_at,
         updated_at
       FROM industry_activities
-      WHERE association_id = ?
+      WHERE (association_id = ? OR association_id IS NULL)
+        AND is_active = 1
       ORDER BY sort_order ASC, activity_name ASC
     `)
       .bind(associationId)
       .all();
 
-    return c.json({ success: true, data: results || [] });
+    return c.json({
+      success: true,
+      data: results || [],
+    });
   } catch (err) {
+    console.error(err);
+
     return c.json(
-      { success: false, error: { message: "Failed to fetch activities" } },
+      {
+        success: false,
+        error: {
+          message: "Failed to fetch activities",
+        },
+      },
       500
     );
   }

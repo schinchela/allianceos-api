@@ -1,0 +1,1 @@
+export { decisionManifest } from "./decision.manifest";

@@ -1,0 +1,1 @@
+export { partyRoutes } from "./routes/party.routes";

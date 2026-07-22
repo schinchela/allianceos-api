@@ -1,0 +1,1 @@
+export { voucherTypesRoutes } from "./routes/voucherTypes.routes";

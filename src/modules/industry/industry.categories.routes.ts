@@ -4,7 +4,6 @@ import { Bindings } from "../../types/env";
 
 const app = new Hono<{ Bindings: Bindings }>();
 
-// GET CATEGORIES
 app.get("/", authMiddleware, async (c) => {
   try {
     const associationId = c.get("associationId");
@@ -13,15 +12,18 @@ app.get("/", authMiddleware, async (c) => {
       SELECT
         id,
         association_id,
-        category_code,
-        category_name,
+        COALESCE(category_code, code) AS category_code,
+        COALESCE(category_name, name) AS category_name,
+        COALESCE(code, category_code) AS code,
+        COALESCE(name, category_name) AS name,
         description,
         is_active,
         sort_order,
         created_at,
         updated_at
       FROM industry_categories
-      WHERE association_id = ?
+      WHERE (association_id = ? OR association_id IS NULL)
+        AND is_active = 1
       ORDER BY sort_order ASC, category_name ASC
     `)
       .bind(associationId)

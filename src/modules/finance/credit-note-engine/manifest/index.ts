@@ -1,0 +1,1 @@
+export { creditNoteManifest } from "./creditNote.manifest";

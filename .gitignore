@@ -35,3 +35,12 @@ lerna-debug.log*
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# Generated test artifacts
+test-output/
+test-results/
+classification-hierarchy-backups/
+classification-import-output/
+extracted-text/
+rate-import-output/
+reports/

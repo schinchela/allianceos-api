@@ -1,0 +1,13 @@
+/**
+ * AllianceOS Finance
+ * Compliance Engine
+ * Direct Tax Engine
+ *
+ * File:
+ * index.ts
+ *
+ * Package:
+ * DTX-004
+ */
+
+export * from "./directTaxClassifier.service";

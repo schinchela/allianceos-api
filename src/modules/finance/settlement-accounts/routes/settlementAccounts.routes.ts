@@ -1,0 +1,14 @@
+import { Hono } from "hono";
+import { BaseFinanceRoute } from "../../shared/base/BaseFinanceRoute";
+import { FinanceValidationError } from "../../shared/exceptions/FinanceValidationError";
+import { SettlementAccountsService } from "../services/settlementAccounts.service";
+import type { SettlementAccountDirection, SettlementAccountStatus, SettlementAccountType } from "../types/settlementAccounts.types";
+import { validateCreateSettlementAccountDto, validateUpdateSettlementAccountDto } from "../validators/settlementAccounts.validators";
+type Bindings={DB:D1Database};type Variables={tenantId?:string;userId?:string};export const settlementAccountsRoutes=new Hono<{Bindings:Bindings;Variables:Variables}>();const h=new(class extends BaseFinanceRoute{})();
+function oe<T extends string>(v:string|undefined,f:string,a:readonly T[]):T|undefined{if(!v)return undefined;const n=v.trim().toUpperCase();if(!a.includes(n as T))throw new FinanceValidationError({[f]:`Must be ${a.join(", ")}.`});return n as T;}function ev(v:string|undefined){const n=Number(v);if(!Number.isInteger(n)||n<1)throw new FinanceValidationError({expectedVersion:"Must be a positive integer."});return n;}
+const STATUSES:readonly SettlementAccountStatus[]=["ACTIVE","INACTIVE"];const TYPES:readonly SettlementAccountType[]=["CASH","BANK","CLEARING","WALLET","CARD_SETTLEMENT","OTHER"];const DIRECTIONS:readonly SettlementAccountDirection[]=["INBOUND","OUTBOUND","BOTH"];
+settlementAccountsRoutes.get("/",async c=>h.execute(async()=>h.ok({settlementAccounts:await new SettlementAccountsService(c.env.DB).list(h.tenantCode(c),h.organizationId(c),{status:oe(c.req.query("status"),"status",STATUSES),accountType:oe(c.req.query("accountType"),"accountType",TYPES),direction:oe(c.req.query("direction"),"direction",DIRECTIONS),currencyCode:c.req.query("currencyCode")?.trim().toUpperCase()})})));
+settlementAccountsRoutes.get("/:settlementAccountId",async c=>h.execute(async()=>h.ok({settlementAccount:await new SettlementAccountsService(c.env.DB).getById(h.tenantCode(c),h.organizationId(c),h.pathId(c,"settlementAccountId"))})));
+settlementAccountsRoutes.post("/",async c=>h.execute(async()=>h.created({settlementAccount:await new SettlementAccountsService(c.env.DB).create(h.tenantCode(c),h.organizationId(c),h.userId(c),validateCreateSettlementAccountDto(await h.json(c)))})));
+settlementAccountsRoutes.put("/:settlementAccountId",async c=>h.execute(async()=>h.ok({settlementAccount:await new SettlementAccountsService(c.env.DB).update(h.tenantCode(c),h.organizationId(c),h.pathId(c,"settlementAccountId"),h.userId(c),validateUpdateSettlementAccountDto(await h.json(c)))})));
+settlementAccountsRoutes.delete("/:settlementAccountId",async c=>h.execute(async()=>{await new SettlementAccountsService(c.env.DB).archive(h.tenantCode(c),h.organizationId(c),h.pathId(c,"settlementAccountId"),ev(c.req.query("expectedVersion")),h.userId(c));return h.deleted();}));

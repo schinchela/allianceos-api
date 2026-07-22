@@ -1,0 +1,6 @@
+BEGIN TRANSACTION;
+UPDATE finance_legislative_classifications SET status = 'SUPERSEDED', effective_to = '2026-07-14', updated_at = '2026-07-15T00:00:00.000Z', updated_by = 'local-test-cleanup' WHERE import_batch_id IN ('flib_3ccc5c2655644be398d7208281f53fd1','flib_ba9554b07e64475b8baaa903964c06d9') AND status = 'ACTIVE';
+UPDATE finance_legislative_import_batches SET validation_status = 'SUPERSEDED', superseded_by_batch_id = 'flib_686d781e016a4847b13f3c500a6b5997', updated_at = '2026-07-15T00:00:00.000Z', updated_by = 'local-test-cleanup' WHERE id IN ('flib_3ccc5c2655644be398d7208281f53fd1','flib_ba9554b07e64475b8baaa903964c06d9');
+UPDATE finance_legislative_classifications SET status = 'SUPERSEDED', effective_to = '2026-07-14', updated_at = '2026-07-15T00:00:00.000Z', updated_by = 'local-test-cleanup' WHERE import_batch_id IN ('flib_d8802d54bf124ac39f9ee3d38145353a','flib_e1cce6f489544b05977b2b9a85860709') AND status = 'ACTIVE';
+UPDATE finance_legislative_import_batches SET validation_status = 'SUPERSEDED', superseded_by_batch_id = 'flib_4558af0e46bf4a6fa4f960a4f9d1a3e9', updated_at = '2026-07-15T00:00:00.000Z', updated_by = 'local-test-cleanup' WHERE id IN ('flib_d8802d54bf124ac39f9ee3d38145353a','flib_e1cce6f489544b05977b2b9a85860709');
+COMMIT;

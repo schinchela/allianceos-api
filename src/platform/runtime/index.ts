@@ -1,0 +1,1 @@
+export { bootstrapPlatform } from "./bootstrapPlatform";

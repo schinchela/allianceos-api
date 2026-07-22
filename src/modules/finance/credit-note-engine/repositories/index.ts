@@ -1,0 +1,1 @@
+export { CreditNoteRepository } from "./creditNote.repository";

@@ -1,0 +1,37 @@
+export const postingManifest = {
+  engine: "posting",
+  name: "Posting Engine",
+  version: "1.0.0",
+  module: "finance",
+  description:
+    "Central accounting posting engine for validating, posting, reversing, and tracking accounting requests from all AllianceOS engines.",
+  dependencies: ["finance-foundation", "financial-years", "chart-of-accounts"],
+  publishesEvents: [
+    "PostingRequestCreated",
+    "PostingLineAdded",
+    "PostingLineUpdated",
+    "PostingLineDeleted",
+    "PostingValidated",
+    "PostingFailed",
+    "PostingPosted",
+    "PostingReversed",
+    "PostingDeleted",
+  ],
+  consumesEvents: [],
+  services: [
+    "createRequest",
+    "getRequest",
+    "listRequests",
+    "validateRequest",
+    "postRequest",
+    "reverseRequest",
+  ],
+  permissions: [
+    "FINANCE_POSTING_VIEW",
+    "FINANCE_POSTING_CREATE",
+    "FINANCE_POSTING_VALIDATE",
+    "FINANCE_POSTING_POST",
+    "FINANCE_POSTING_REVERSE",
+  ],
+  adapterPoints: ["country", "industry", "customer", "integration"],
+} as const;

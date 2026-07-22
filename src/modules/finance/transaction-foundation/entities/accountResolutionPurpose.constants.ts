@@ -1,0 +1,47 @@
+import type {
+  AccountResolutionPurpose,
+} from "./transactionFoundation.types";
+
+export const ACCOUNT_RESOLUTION_PURPOSE = {
+  RECEIVABLE_CONTROL:
+    "RECEIVABLE_CONTROL",
+  PAYABLE_CONTROL:
+    "PAYABLE_CONTROL",
+  ADVANCE_RECEIVED:
+    "ADVANCE_RECEIVED",
+  ADVANCE_PAID:
+    "ADVANCE_PAID",
+  RECEIPT_SETTLEMENT:
+    "RECEIPT_SETTLEMENT",
+  PAYMENT_SETTLEMENT:
+    "PAYMENT_SETTLEMENT",
+  ROUND_OFF:
+    "ROUND_OFF",
+  BANK_CHARGES:
+    "BANK_CHARGES",
+  SUSPENSE:
+    "SUSPENSE",
+  MANUAL_POSTING:
+    "MANUAL_POSTING",
+  SALES_REVENUE:
+    "SALES_REVENUE",
+  PURCHASE_DEBIT:
+    "PURCHASE_DEBIT",
+  OUTPUT_TAX:
+    "OUTPUT_TAX",
+  OUTPUT_CGST:
+    "OUTPUT_CGST",
+  OUTPUT_SGST:
+    "OUTPUT_SGST",
+  OUTPUT_IGST:
+    "OUTPUT_IGST",
+  OUTPUT_UTGST:
+    "OUTPUT_UTGST",
+  OUTPUT_CESS:
+    "OUTPUT_CESS",
+  INPUT_TAX:
+    "INPUT_TAX",
+} as const satisfies Record<
+  string,
+  AccountResolutionPurpose
+>;

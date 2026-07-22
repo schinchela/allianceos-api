@@ -1,0 +1,30 @@
+import type { OrganizationDefaultsStatus } from "../types/organizationDefaults.types";
+export interface UpsertOrganizationDefaultsDto {
+  expectedVersion?: number;
+  baseCurrencyCode: string;
+  reportingCurrencyCode: string | null;
+  defaultReceiptSettlementAccountId: string | null;
+  defaultPaymentSettlementAccountId: string | null;
+  defaultPaymentMethodId: string | null;
+  defaultPaymentTermCode: string | null;
+  receivableControlAccountId: string | null;
+  payableControlAccountId: string | null;
+  advanceReceivedAccountId: string | null;
+  advancePaidAccountId: string | null;
+  roundOffAccountId: string | null;
+  exchangeGainAccountId: string | null;
+  exchangeLossAccountId: string | null;
+  bankChargesAccountId: string | null;
+  suspenseAccountId: string | null;
+  retainedEarningsAccountId: string | null;
+  currentYearResultAccountId: string | null;
+  outputCgstAccountId: string | null;
+  outputSgstAccountId: string | null;
+  outputIgstAccountId: string | null;
+  outputUtgstAccountId: string | null;
+  outputCessAccountId: string | null;
+  postingTolerance: number;
+  settlementTolerance: number;
+  metadata: Record<string, unknown> | null;
+  status: OrganizationDefaultsStatus;
+}

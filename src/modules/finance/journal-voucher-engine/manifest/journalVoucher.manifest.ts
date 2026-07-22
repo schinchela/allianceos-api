@@ -1,0 +1,41 @@
+export const journalVoucherManifest = {
+  engine: "journal-voucher",
+  name: "Journal Voucher Engine",
+  version: "1.0.0",
+  module: "finance",
+  description:
+    "Finance journal voucher engine for creating, validating, posting, cancelling and auditing journal vouchers.",
+  dependencies: [
+    "finance-foundation",
+    "financial-years",
+    "number-series",
+    "chart-of-accounts",
+    "posting-engine",
+    "ledger-engine",
+  ],
+  publishesEvents: [
+    "JournalVoucherCreated",
+    "JournalVoucherUpdated",
+    "JournalVoucherValidated",
+    "JournalVoucherPosted",
+    "JournalVoucherCancelled",
+  ],
+  consumesEvents: [],
+  services: [
+    "createJournalVoucher",
+    "updateJournalVoucher",
+    "getJournalVoucher",
+    "listJournalVouchers",
+    "validateJournalVoucher",
+    "postJournalVoucher",
+    "cancelJournalVoucher",
+  ],
+  permissions: [
+    "FINANCE_JOURNAL_VOUCHER_VIEW",
+    "FINANCE_JOURNAL_VOUCHER_CREATE",
+    "FINANCE_JOURNAL_VOUCHER_UPDATE",
+    "FINANCE_JOURNAL_VOUCHER_POST",
+    "FINANCE_JOURNAL_VOUCHER_CANCEL",
+  ],
+  adapterPoints: ["numbering", "posting", "approval", "audit"],
+} as const;

@@ -1,0 +1,41 @@
+export const paymentVoucherManifest = {
+  engine: "payment-voucher",
+  name: "Payment Voucher Engine",
+  version: "1.0.0",
+  module: "finance",
+  description:
+    "Finance payment voucher engine for recording cash, bank, cheque, digital and other payments with posting and ledger integration.",
+  dependencies: [
+    "finance-foundation",
+    "financial-years",
+    "number-series",
+    "chart-of-accounts",
+    "posting-engine",
+    "ledger-engine",
+  ],
+  publishesEvents: [
+    "PaymentVoucherCreated",
+    "PaymentVoucherUpdated",
+    "PaymentVoucherValidated",
+    "PaymentVoucherPosted",
+    "PaymentVoucherCancelled",
+  ],
+  consumesEvents: [],
+  services: [
+    "createPaymentVoucher",
+    "updatePaymentVoucher",
+    "getPaymentVoucher",
+    "listPaymentVouchers",
+    "validatePaymentVoucher",
+    "postPaymentVoucher",
+    "cancelPaymentVoucher",
+  ],
+  permissions: [
+    "FINANCE_PAYMENT_VOUCHER_VIEW",
+    "FINANCE_PAYMENT_VOUCHER_CREATE",
+    "FINANCE_PAYMENT_VOUCHER_UPDATE",
+    "FINANCE_PAYMENT_VOUCHER_POST",
+    "FINANCE_PAYMENT_VOUCHER_CANCEL",
+  ],
+  adapterPoints: ["numbering", "posting", "approval", "audit", "banking"],
+} as const;
