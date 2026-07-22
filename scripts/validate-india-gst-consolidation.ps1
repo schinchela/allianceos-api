@@ -27,6 +27,7 @@ $review = @($rows | Where-Object status -eq "REVIEW_REQUIRED")
 Write-Host "Activation-ready: $($ready.Count)"
 Write-Host "Manual review required: $($review.Count)"
 Write-Host "Apply schema:"
-Write-Host "npx wrangler d1 execute $DatabaseBinding --local --file=./migrations/0199_finance_india_gst_notification_consolidation.sql"
+Write-Host "npx wrangler d1 execute $DatabaseBinding --local --file=./migrations/0210_finance_india_gst_notification_consolidation.sql"
 Write-Host ""
 Write-Host "The dataset is intentionally not auto-activated. Import through the existing guarded statutory importer after legal review."
+
