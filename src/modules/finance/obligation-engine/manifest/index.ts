@@ -1,0 +1,1 @@
+export { obligationManifest } from "./obligation.manifest";

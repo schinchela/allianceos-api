@@ -331,7 +331,344 @@ const validDocuments =
   }
 });
 
+// IMPORT MEMBERS + EXPERT MEMBERS FROM EXCEL WIZARD
+app.post("/import/commit", authMiddleware, async (c) => {
+  try {
+    const associationId = c.get("associationId");
+    const body = await c.req.json<any>();
 
+    const rows = Array.isArray(body.rows) ? body.rows : [];
+    const mode = body.mode || "SKIP_DUPLICATES";
+
+    let created = 0;
+    let updated = 0;
+    let skipped = 0;
+    let expertsCreated = 0;
+    const errors: any[] = [];
+
+    const groups = new Map<string, any[]>();
+
+    for (const row of rows) {
+      const companyName = String(row.company_name || "").trim();
+      if (!companyName) continue;
+
+      const key = companyName.toLowerCase();
+      groups.set(key, [...(groups.get(key) || []), row]);
+    }
+
+    for (const [, companyRows] of groups) {
+      try {
+        const first = companyRows[0];
+        const companyName = String(first.company_name || "").trim();
+        const categoryName = String(first.membership_category_name || "").trim();
+
+        const category = await c.env.DB.prepare(
+          `
+          SELECT id, category_name, category_code, expert_members_allowed
+          FROM membership_categories
+          WHERE association_id = ?
+            AND (
+              LOWER(category_name) = LOWER(?)
+              OR LOWER(category_code) = LOWER(?)
+            )
+          LIMIT 1
+          `
+        )
+          .bind(associationId, categoryName, categoryName)
+          .first<any>();
+
+        if (!category) {
+          errors.push({
+            company_name: companyName,
+            error: `Membership category not found: ${categoryName}`,
+          });
+          continue;
+        }
+
+        const expertRows = companyRows.filter((row) =>
+          String(row.expert_name || "").trim()
+        );
+
+        const allowedExperts = Number(category.expert_members_allowed || 0);
+
+        if (expertRows.length > allowedExperts) {
+          errors.push({
+            company_name: companyName,
+            error: `${category.category_name} allows maximum ${allowedExperts} expert member(s), but ${expertRows.length} were provided.`,
+          });
+          continue;
+        }
+
+        const existing = await c.env.DB.prepare(
+          `
+          SELECT id
+          FROM companies
+          WHERE association_id = ?
+            AND LOWER(company_name) = LOWER(?)
+          LIMIT 1
+          `
+        )
+          .bind(associationId, companyName)
+          .first<any>();
+
+        if (existing && mode === "SKIP_DUPLICATES") {
+          skipped++;
+          continue;
+        }
+
+        let companyId = existing?.id || crypto.randomUUID();
+
+        if (existing && mode === "UPDATE_EXISTING") {
+          await c.env.DB.prepare(
+            `
+            UPDATE companies
+            SET
+              trade_name = ?,
+              membership_number = ?,
+              membership_category_id = ?,
+              email = ?,
+              phone = ?,
+              website = ?,
+              address_line_1 = ?,
+              address_line_2 = ?,
+              city = ?,
+              state = ?,
+              country = ?,
+              postal_code = ?,
+              gstin = ?,
+              pan = ?,
+              registration_number = ?,
+              turnover_amount = ?,
+              employee_count = ?,
+              joined_date = ?,
+              renewal_date = ?,
+              status = ?,
+              updated_at = datetime('now')
+            WHERE id = ?
+              AND association_id = ?
+            `
+          )
+            .bind(
+              first.trade_name || null,
+              first.membership_number || null,
+              category.id,
+              first.email || null,
+              first.phone || null,
+              first.website || null,
+              first.address_line_1 || null,
+              first.address_line_2 || null,
+              first.city || null,
+              first.state || null,
+              first.country || "India",
+              first.postal_code || null,
+              first.gstin || null,
+              first.pan || null,
+              first.registration_number || null,
+              first.turnover_amount ? Number(first.turnover_amount) : null,
+              first.employee_count ? Number(first.employee_count) : null,
+              first.joined_date || null,
+              first.renewal_date || null,
+              first.status || "ACTIVE",
+              companyId,
+              associationId
+            )
+            .run();
+
+          updated++;
+        }
+
+        if (existing && mode === "CREATE_ONLY") {
+          skipped++;
+          continue;
+        }
+
+        if (!existing) {
+          await c.env.DB.prepare(
+            `
+            INSERT INTO companies (
+              id,
+              association_id,
+              membership_number,
+              membership_category_id,
+              company_name,
+              trade_name,
+              industry_category_id,
+              industry_subcategory_id,
+              industry_activity_id,
+              incorporation_type,
+              registration_number,
+              gstin,
+              pan,
+              website,
+              email,
+              phone,
+              turnover_amount,
+              employee_count,
+              joined_date,
+              renewal_date,
+              status,
+              address_line_1,
+              address_line_2,
+              city,
+              state,
+              country,
+              postal_code,
+              member_profile_type,
+              firm_type,
+              professional_type,
+              individual_name,
+              created_at,
+              updated_at
+            )
+            VALUES (
+              ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+              ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now')
+            )
+            `
+          )
+            .bind(
+              companyId,
+              associationId,
+              first.membership_number || null,
+              category.id,
+              companyName,
+              first.trade_name || null,
+              first.industry_category_id || null,
+              first.industry_subcategory_id || null,
+              first.industry_activity_id || null,
+              first.incorporation_type || null,
+              first.registration_number || null,
+              first.gstin || null,
+              first.pan || null,
+              first.website || null,
+              first.email || null,
+              first.phone || null,
+              first.turnover_amount ? Number(first.turnover_amount) : null,
+              first.employee_count ? Number(first.employee_count) : null,
+              first.joined_date || null,
+              first.renewal_date || null,
+              first.status || "ACTIVE",
+              first.address_line_1 || null,
+              first.address_line_2 || null,
+              first.city || null,
+              first.state || null,
+              first.country || "India",
+              first.postal_code || null,
+              first.member_profile_type || "COMPANY",
+              first.firm_type || null,
+              first.professional_type || null,
+              first.individual_name || null
+            )
+            .run();
+
+          created++;
+        }
+
+        for (const expert of expertRows) {
+          const expertName = String(expert.expert_name || "").trim();
+          const nameParts = expertName.split(" ").filter(Boolean);
+          const firstName = nameParts[0] || expertName;
+          const lastName =
+            nameParts.length > 1 ? nameParts.slice(1).join(" ") : null;
+
+          const duplicateExpert = await c.env.DB.prepare(
+            `
+            SELECT id
+            FROM expert_members
+            WHERE association_id = ?
+              AND company_id = ?
+              AND LOWER(email) = LOWER(?)
+            LIMIT 1
+            `
+          )
+            .bind(associationId, companyId, expert.expert_email || "")
+            .first<any>();
+
+          if (duplicateExpert) continue;
+
+          await c.env.DB.prepare(
+            `
+            INSERT INTO expert_members (
+              id,
+              association_id,
+              company_id,
+              first_name,
+              last_name,
+              designation,
+              department,
+              expertise_area,
+              email,
+              phone,
+              is_primary,
+              status,
+              start_date,
+              end_date,
+              created_at,
+              updated_at
+            )
+            VALUES (
+              ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE', ?, ?, datetime('now'), datetime('now')
+            )
+            `
+          )
+            .bind(
+              crypto.randomUUID(),
+              associationId,
+              companyId,
+              firstName,
+              lastName,
+              expert.expert_designation || null,
+              expert.expert_department || null,
+              expert.expertise_area || null,
+              expert.expert_email || null,
+              expert.expert_phone || null,
+              isYes(expert.is_primary_expert) ? 1 : 0,
+              first.joined_date || null,
+              null
+            )
+            .run();
+
+          expertsCreated++;
+        }
+      } catch (error: any) {
+        errors.push({
+          company_name: companyRows?.[0]?.company_name || null,
+          error: error?.message || "Import failed",
+        });
+      }
+    }
+
+    return c.json({
+      success: true,
+      data: {
+        totalRows: rows.length,
+        companiesFound: groups.size,
+        created,
+        updated,
+        skipped,
+        expertsCreated,
+        failed: errors.length,
+        errors,
+      },
+    });
+  } catch (error: any) {
+    return c.json(
+      {
+        success: false,
+        error: {
+          message: error?.message || "Failed to import members",
+        },
+      },
+      400
+    );
+  }
+});
+
+function isYes(value: any) {
+  return ["YES", "Y", "TRUE", "1"].includes(
+    String(value || "").trim().toUpperCase()
+  );
+}
 
 // GET MEMBER 360
 app.get("/:id/360", authMiddleware, async (c) => {
@@ -658,5 +995,7 @@ app.put("/:id", authMiddleware, async (c) => {
     );
   }
 });
+
+
 
 export default app;

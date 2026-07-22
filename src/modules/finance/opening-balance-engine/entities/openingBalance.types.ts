@@ -1,0 +1,5 @@
+export type OpeningBalanceBatchStatus = "DRAFT" | "VALIDATED" | "POSTED" | "CANCELLED";
+export interface OpeningBalanceBatch { id:string; tenantId:string; organizationId:string; financialYearId:string; batchNumber:string; openingDate:string|null; status:OpeningBalanceBatchStatus; totalDebit:number; totalCredit:number; difference:number; remarks:string|null; validatedAt:string|null; validatedBy:string|null; postedAt:string|null; postedBy:string|null; createdAt:string; createdBy:string|null; updatedAt:string|null; updatedBy:string|null; deletedAt:string|null; deletedBy:string|null; version:number; }
+export interface OpeningBalanceLine { id:string; batchId:string; accountId:string; partyId:string|null; debit:number; credit:number; remarks:string|null; createdAt:string; createdBy:string|null; updatedAt:string|null; updatedBy:string|null; version:number; }
+export interface OpeningBalanceEvent { id:string; batchId:string; eventName:string; eventPayload:string|null; occurredAt:string; occurredBy:string|null; }
+export interface OpeningBalanceSummary { totalDebit:number; totalCredit:number; difference:number; lineCount:number; }

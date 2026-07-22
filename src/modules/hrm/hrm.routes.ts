@@ -34,6 +34,11 @@ import trainingRoutes from "./training/training.routes";
 import calibrationRoutes from "./performance/calibration.routes";
 import developmentPlansRoutes from "./performance/developmentPlans.routes";
 import skillsRoutes from "./skill-matrix/skills.routes";
+import employeeSkillsRoutes from "./skill-matrix/employeeSkills.routes";
+import skillAssessmentsRoutes from "./skill-matrix/skillAssessments.routes";
+import trainingProgramSkillsRoutes from "./training/trainingProgramSkills.routes";
+import reportingHierarchyRoutes from "./org-chart/reportingHierarchy.routes";
+import skillGapRoutes from "./skill-matrix/skillGap.routes";
 
 // ATTENDANCE
 import attendanceRoutes from "./attendance/attendance.routes";
@@ -102,6 +107,11 @@ hrmRoutes.route("/training", trainingRoutes);
 hrmRoutes.route("/performance/calibration", calibrationRoutes);
 hrmRoutes.route("/performance/development-plans", developmentPlansRoutes);
 hrmRoutes.route("/skill-matrix/skills", skillsRoutes);
+hrmRoutes.route("/skill-matrix/employee-skills", employeeSkillsRoutes);
+hrmRoutes.route("/skill-matrix/skill-assessments",skillAssessmentsRoutes);
+hrmRoutes.route("/training/program-skills", trainingProgramSkillsRoutes);
+hrmRoutes.route("/org-chart/reporting", reportingHierarchyRoutes);
+hrmRoutes.route("/skill-matrix/skill-gap", skillGapRoutes);
 
 
 

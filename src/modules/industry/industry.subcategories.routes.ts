@@ -14,24 +14,37 @@ app.get("/", authMiddleware, async (c) => {
         id,
         association_id,
         industry_category_id,
-        subcategory_code,
-        subcategory_name,
+        COALESCE(subcategory_code, code) AS subcategory_code,
+        COALESCE(subcategory_name, name) AS subcategory_name,
+        COALESCE(code, subcategory_code) AS code,
+        COALESCE(name, subcategory_name) AS name,
         description,
         is_active,
         sort_order,
         created_at,
         updated_at
       FROM industry_subcategories
-      WHERE association_id = ?
+      WHERE (association_id = ? OR association_id IS NULL)
+        AND is_active = 1
       ORDER BY sort_order ASC, subcategory_name ASC
     `)
       .bind(associationId)
       .all();
 
-    return c.json({ success: true, data: results || [] });
+    return c.json({
+      success: true,
+      data: results || [],
+    });
   } catch (err) {
+    console.error(err);
+
     return c.json(
-      { success: false, error: { message: "Failed to fetch subcategories" } },
+      {
+        success: false,
+        error: {
+          message: "Failed to fetch subcategories",
+        },
+      },
       500
     );
   }

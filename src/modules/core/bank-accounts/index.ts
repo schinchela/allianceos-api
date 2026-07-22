@@ -1,0 +1,1 @@
+export { bankAccountRoutes } from "./routes/bankAccount.routes";

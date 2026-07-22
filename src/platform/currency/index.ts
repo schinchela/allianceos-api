@@ -1,0 +1,1 @@
+export { currencyRoutes } from "./routes/currency.routes";

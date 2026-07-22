@@ -1,0 +1,1 @@
+export { taxRegistrationRoutes } from "./routes/taxRegistration.routes";

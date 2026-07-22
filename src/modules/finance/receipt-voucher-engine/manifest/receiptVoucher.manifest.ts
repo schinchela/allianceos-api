@@ -1,0 +1,41 @@
+export const receiptVoucherManifest = {
+  engine: "receipt-voucher",
+  name: "Receipt Voucher Engine",
+  version: "1.0.0",
+  module: "finance",
+  description:
+    "Finance receipt voucher engine for recording cash, bank, cheque, digital and other receipts with posting and ledger integration.",
+  dependencies: [
+    "finance-foundation",
+    "financial-years",
+    "number-series",
+    "chart-of-accounts",
+    "posting-engine",
+    "ledger-engine",
+  ],
+  publishesEvents: [
+    "ReceiptVoucherCreated",
+    "ReceiptVoucherUpdated",
+    "ReceiptVoucherValidated",
+    "ReceiptVoucherPosted",
+    "ReceiptVoucherCancelled",
+  ],
+  consumesEvents: [],
+  services: [
+    "createReceiptVoucher",
+    "updateReceiptVoucher",
+    "getReceiptVoucher",
+    "listReceiptVouchers",
+    "validateReceiptVoucher",
+    "postReceiptVoucher",
+    "cancelReceiptVoucher",
+  ],
+  permissions: [
+    "FINANCE_RECEIPT_VOUCHER_VIEW",
+    "FINANCE_RECEIPT_VOUCHER_CREATE",
+    "FINANCE_RECEIPT_VOUCHER_UPDATE",
+    "FINANCE_RECEIPT_VOUCHER_POST",
+    "FINANCE_RECEIPT_VOUCHER_CANCEL",
+  ],
+  adapterPoints: ["numbering", "posting", "approval", "audit", "banking"],
+} as const;

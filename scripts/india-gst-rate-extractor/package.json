@@ -1,0 +1,38 @@
+{
+  "name": "@arthavya/india-gst-rate-extractor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic India GST statutory extraction, review, controlled activation and D1 persistence toolkit.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "extract": "tsx src/cli/extract-notification.cli.ts",
+    "apply-source-corrections": "tsx src/cli/apply-source-corrections.cli.ts",
+    "normalize": "tsx src/cli/normalize-notification.cli.ts",
+    "validate": "tsx src/cli/validate-dataset.cli.ts",
+    "review-report": "tsx src/cli/manual-review-report.cli.ts",
+    "prepare-staging": "tsx src/cli/prepare-staging-import.cli.ts",
+    "initialize-review": "tsx src/cli/initialize-review-queue.cli.ts",
+    "apply-review-decision": "tsx src/cli/apply-review-decision.cli.ts",
+    "carry-forward-review-decisions": "tsx src/cli/carry-forward-review-decisions.cli.ts",
+    "build-activation-candidate": "tsx src/cli/build-activation-candidate.cli.ts",
+    "activate-candidate": "tsx src/cli/activate-candidate.cli.ts",
+    "rollback-activation": "tsx src/cli/rollback-activation.cli.ts",
+    "export-review-workbench": "tsx src/cli/export-review-workbench.cli.ts",
+    "import-review-workbench": "tsx src/cli/import-review-workbench.cli.ts",
+    "test": "node --import tsx --test tests/**/*.test.ts"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "pdfjs-dist": "^5.4.54"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

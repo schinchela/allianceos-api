@@ -1,0 +1,1 @@
+export { ObligationRepository } from "./obligation.repository";

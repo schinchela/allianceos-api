@@ -1,5 +1,11 @@
+export interface ApprovalEngineDatabase {
+  prepare(query: string): D1PreparedStatement;
+}
+
 export class ApprovalEngineService {
-  constructor(private db: D1Database) {}
+  constructor(
+    private readonly db: ApprovalEngineDatabase,
+  ) {}
 
   async listRequests(associationId: string) {
     return this.db
@@ -75,15 +81,29 @@ export class ApprovalEngineService {
           AND module_key = ?
           AND entity_type = ?
           AND is_active = 1
+          AND (
+            ? IS NULL
+            OR policy_code = ?
+          )
         ORDER BY priority ASC
         LIMIT 1
         `
       )
-      .bind(associationId, moduleKey, entityType)
+      .bind(
+        associationId,
+        moduleKey,
+        entityType,
+        body.policy_code || null,
+        body.policy_code || null
+      )
       .first<any>();
 
     if (!policy) {
-      throw new Error("No active approval policy found for this module/entity.");
+      throw new Error(
+        body.policy_code
+          ? `No active approval policy found for ${moduleKey}/${entityType} with code ${body.policy_code}.`
+          : "No active approval policy found for this module/entity."
+      );
     }
 
     const policySteps = await this.db

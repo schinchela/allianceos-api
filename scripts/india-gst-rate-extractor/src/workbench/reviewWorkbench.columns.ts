@@ -1,0 +1,162 @@
+export const REVIEW_WORKBENCH_COLUMNS = [
+  {
+    key: "reviewItemId",
+    header: "Review Item ID",
+    width: 38,
+    locked: true,
+  },
+  {
+    key: "currentStatus",
+    header: "Current Status",
+    width: 18,
+    locked: true,
+  },
+  {
+    key: "scheduleCode",
+    header: "Schedule Code",
+    width: 18,
+    locked: true,
+  },
+  {
+    key: "scheduleName",
+    header: "Schedule Name",
+    width: 18,
+    locked: true,
+  },
+  {
+    key: "notificationSerialNumber",
+    header: "Serial No.",
+    width: 12,
+    locked: true,
+  },
+  {
+    key: "classificationExpression",
+    header: "Raw HSN Expression",
+    width: 28,
+    locked: true,
+  },
+  {
+    key: "normalizedClassificationCode",
+    header: "Normalized HSN",
+    width: 18,
+    locked: true,
+  },
+  {
+    key: "matchScope",
+    header: "Match Scope",
+    width: 18,
+    locked: true,
+  },
+  {
+    key: "statutoryDescription",
+    header: "Statutory Description",
+    width: 55,
+    locked: true,
+  },
+  {
+    key: "totalGstRate",
+    header: "Total GST %",
+    width: 13,
+    locked: true,
+  },
+  {
+    key: "cgstRate",
+    header: "CGST %",
+    width: 11,
+    locked: true,
+  },
+  {
+    key: "sgstRate",
+    header: "SGST %",
+    width: 11,
+    locked: true,
+  },
+  {
+    key: "igstRate",
+    header: "IGST %",
+    width: 11,
+    locked: true,
+  },
+  {
+    key: "sourcePage",
+    header: "Source Page",
+    width: 12,
+    locked: true,
+  },
+  {
+    key: "sourcePageEnd",
+    header: "Page End",
+    width: 11,
+    locked: true,
+  },
+  {
+    key: "sourceRecordId",
+    header: "Source Record ID",
+    width: 38,
+    locked: true,
+  },
+  {
+    key: "rawSourceText",
+    header: "Raw Source Text",
+    width: 55,
+    locked: true,
+  },
+  {
+    key: "reviewReasons",
+    header: "Review Reasons",
+    width: 45,
+    locked: true,
+  },
+  {
+    key: "anyChapterRule",
+    header: "Any Chapter?",
+    width: 14,
+    locked: true,
+  },
+  {
+    key: "proposedDecision",
+    header: "Proposed Decision",
+    width: 21,
+    locked: false,
+  },
+  {
+    key: "reviewerId",
+    header: "Reviewer ID",
+    width: 24,
+    locked: false,
+  },
+  {
+    key: "reviewedAt",
+    header: "Reviewed At (ISO)",
+    width: 25,
+    locked: false,
+  },
+  {
+    key: "decisionReason",
+    header: "Decision Reason",
+    width: 42,
+    locked: false,
+  },
+  {
+    key: "legalNote",
+    header: "Legal Note",
+    width: 48,
+    locked: false,
+  },
+  {
+    key: "decisionReference",
+    header: "Decision Reference",
+    width: 28,
+    locked: false,
+  },
+] as const;
+
+export const REVIEW_WORKBENCH_EDITABLE_KEYS =
+  new Set([
+    "proposedDecision",
+    "reviewerId",
+    "reviewedAt",
+    "decisionReason",
+    "legalNote",
+    "decisionReference",
+  ]);

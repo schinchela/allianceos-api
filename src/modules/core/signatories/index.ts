@@ -1,0 +1,1 @@
+export { signatoryRoutes } from "./routes/signatory.routes";

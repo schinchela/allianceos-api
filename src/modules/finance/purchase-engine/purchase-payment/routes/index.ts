@@ -1,0 +1,1 @@
+export { purchasePaymentRoutes } from "./purchasePayment.routes";

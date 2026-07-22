@@ -1,0 +1,19 @@
+{
+  "code": "HSN_CODE",
+  "description": "DESCRIPTION",
+  "shortDescription": "SHORT_DESCRIPTION",
+  "parentCode": "PARENT_CODE",
+  "hierarchyLevel": "LEVEL",
+  "sectionCode": "SECTION",
+  "chapterCode": "CHAPTER",
+  "headingCode": "HEADING",
+  "subheadingCode": "SUBHEADING",
+  "tariffItemCode": "TARIFF_ITEM",
+  "unitOfQuantityCode": "UQC",
+  "keywords": "KEYWORDS",
+  "sourceSerialNumber": "SERIAL_NUMBER",
+  "sourceNote": "SOURCE_NOTE",
+  "effectiveFrom": "EFFECTIVE_FROM",
+  "effectiveTo": "EFFECTIVE_TO",
+  "active": "ACTIVE"
+}

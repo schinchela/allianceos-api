@@ -6,7 +6,10 @@ import authRoutes from "./modules/auth/auth.routes";
 
 // ================= PLATFORM =================
 import platformRoutes from "./modules/platform/platform.routes";
-
+import associationCommandCenterRoutes from "./modules/association/command-center/associationCommandCenter.routes";
+import activityCenterRoutes from "./modules/association/activity-center/activityCenter.routes";
+import globalSearchRoutes from "./modules/search/globalSearch.routes";
+import { DatabaseBackupsService } from "./modules/platform/database-backups/databaseBackups.service";
 // ================= COMPANIES =================
 import companiesRoutes from "./modules/companies/companies.routes";
 import company360Routes from "./modules/companies/company360.routes";
@@ -55,6 +58,13 @@ import careersRoutes from "./modules/public/careers.routes";
 // ================= HRM =================
 import hrmRoutes from "./modules/hrm/hrm.routes";
 
+// ================= FINANCE =================
+import { financeRoutes } from "./modules/finance/finance.routes";
+import { auditRoutes as financeAuditRoutes } from "./modules/audit";
+
+// CORE
+import { coreRoutes } from "./modules/core/core.routes";
+
 // ================= FILES =================
 import fileStorageRoutes from "./shared/storage/routes/fileStorage.routes";
 
@@ -70,6 +80,23 @@ import administrationSettingsRoutes from "./modules/administration/settings/admi
 import delegationRoutes from "./modules/administration/delegation/delegation.routes";
 import approvalEngineRoutes from "./modules/administration/approval-engine/approvalEngine.routes";
 import auditRoutes from "./modules/administration/audit/audit.routes";
+
+import { bootstrapPlatform } from "./platform/runtime";
+import { referenceRoutes } from "./platform/services/reference";
+import { countryRoutes } from "./platform/country";
+import { locationRoutes } from "./platform/location";
+import { currencyRoutes } from "./platform/currency";
+import { timeZoneRoutes } from "./platform/timezone";
+import { localeRoutes } from "./platform/locale";
+import { languageRoutes } from "./platform/language";
+import { signatoryRoutes } from "./modules/core/signatories";
+import { bankAccountRoutes } from "./modules/core/bank-accounts";
+import { taxRegistrationRoutes } from "./modules/core/tax-registrations";
+import { coreDocumentRoutes } from "./modules/core/documents";
+import { attachmentRoutes } from "./modules/core/attachments";
+import { noteRoutes } from "./modules/core/notes";
+import { timelineRoutes } from "./modules/core/timeline";
+import { communicationRoutes } from "./modules/core/communications";
 
 // ================= TYPES =================
 type Bindings = {
@@ -88,6 +115,7 @@ type Variables = {
 const app = new Hono<{ Bindings: Bindings; Variables: Variables }>();
 
 // ================= CORS =================
+// ================= CORS =================
 app.use(
   "*",
   cors({
@@ -95,31 +123,48 @@ app.use(
       "http://localhost:5173",
       "http://127.0.0.1:5173",
       "https://allianceos.schinchela.com",
+      "https://allianceos.pages.dev",
+      "https://dfa52b46.allianceos.pages.dev",
     ],
-    allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowHeaders: ["Content-Type", "Authorization", "x-tenant-id", "x-user-id"],
+    allowMethods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+    ],
+    allowHeaders: [
+      "Content-Type",
+      "Authorization",
+      "x-tenant-id",
+      "x-user-id",
+      "x-finance-tenant-id",
+      "x-organization-id",
+    ],
     credentials: true,
-  })
+  }),
 );
+
 app.options("*", (c) => {
   return new Response(null, {
     status: 204,
     headers: {
-      "Access-Control-Allow-Origin": c.req.header("Origin") || "http://localhost:5173",
-      "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization, x-tenant-id, x-user-id",
-      "Access-Control-Allow-Credentials": "true",
+      "Access-Control-Allow-Origin":
+        c.req.header("Origin") ||
+        "http://localhost:5173",
+      "Access-Control-Allow-Methods":
+        "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+      "Access-Control-Allow-Headers":
+        "Content-Type, Authorization, x-tenant-id, x-user-id, x-finance-tenant-id, x-organization-id",
+      "Access-Control-Allow-Credentials":
+        "true",
     },
   });
 });
 // ================= TENANT MIDDLEWARE =================
 app.use("*", async (c, next) => {
-  const tenantId =
-    c.req.header("x-tenant-id") || "default_tenant";
-
-  c.set("tenantId", tenantId);
-  c.set("associationId", tenantId);
-
+  bootstrapPlatform(c.env.DB);
   await next();
 });
 
@@ -150,6 +195,29 @@ app.get("/platform/dashboard", async (c) => {
     },
   });
 });
+// CORE PLATFORM SDK
+
+app.route("/platform/reference", referenceRoutes);
+app.route("/platform/country", countryRoutes);
+app.route("/platform/location", locationRoutes);
+app.route("/platform/currency", currencyRoutes);
+app.route("/platform/timezone", timeZoneRoutes);
+app.route("/platform/locale", localeRoutes);
+app.route("/platform/language", languageRoutes);
+app.route("/core/signatories", signatoryRoutes);
+app.route("/core/bank-accounts", bankAccountRoutes);
+app.route("/core/tax-registrations", taxRegistrationRoutes);
+app.route("/core/documents", coreDocumentRoutes);
+app.route("/core/attachments", attachmentRoutes);
+app.route("/core/notes", noteRoutes);
+app.route("/core/timeline", timelineRoutes);
+app.route("/core/communications", communicationRoutes);
+
+
+// COMMAND CENTER
+app.route("/association/command-center", associationCommandCenterRoutes);
+app.route("/association/activity-center", activityCenterRoutes);
+app.route("/search", globalSearchRoutes);
 
 // COMPANIES
 app.route("/companies", companiesRoutes);
@@ -199,6 +267,15 @@ app.route("/public/careers", careersRoutes);
 // HRM
 app.route("/hrm", hrmRoutes);
 
+// FINANCE
+app.route("/finance", financeRoutes);
+
+// FINANCE AUDIT — privileged governance workspace
+app.route("/audit", financeAuditRoutes);
+
+// CORE
+app.route("/core", coreRoutes);
+
 // FILES
 app.route("/files", fileStorageRoutes);
 
@@ -216,4 +293,22 @@ app.route("/administration/approval-engine", approvalEngineRoutes);
 app.route("/administration/audit", auditRoutes);
 
 // ================= EXPORT =================
-export default app;
+export default {
+  fetch: app.fetch,
+
+  async scheduled(
+    _event: ScheduledEvent,
+    env: {
+      DB: any;
+      STORAGE_BUCKET: any;
+    },
+    _ctx: ExecutionContext
+  ) {
+    try {
+      const service = new DatabaseBackupsService(env);
+      await service.runDueScheduledBackups();
+    } catch (error) {
+      console.error("[BACKUP CRON ERROR]", error);
+    }
+  },
+};

@@ -1,0 +1,9 @@
+export class OpeningBalanceValidationError extends Error { constructor(public readonly details:Record<string,string>){super("Opening balance validation failed.");} }
+function rec(x:unknown):Record<string,unknown>{if(!x||typeof x!=="object"||Array.isArray(x))throw new OpeningBalanceValidationError({body:"Request body must be an object."});return x as Record<string,unknown>;}
+function req(b:Record<string,unknown>,k:string):string{const v=b[k];if(typeof v!=="string"||!v.trim())throw new OpeningBalanceValidationError({[k]:`${k} is required.`});return v.trim();}
+function opt(b:Record<string,unknown>,k:string):string|null{const v=b[k];if(v===undefined||v===null||v==="")return null;if(typeof v!=="string")throw new OpeningBalanceValidationError({[k]:`${k} must be a string.`});return v.trim()||null;}
+function num(b:Record<string,unknown>,k:string):number{const v=b[k];if(v===undefined||v===null||v==="")return 0;const n=Number(v);if(!Number.isFinite(n))throw new OpeningBalanceValidationError({[k]:`${k} must be a number.`});return n;}
+export function validateCreateBatchDto(x:unknown){const b=rec(x);return{organizationId:req(b,"organizationId"),financialYearId:req(b,"financialYearId"),openingDate:opt(b,"openingDate"),batchNumber:opt(b,"batchNumber"),remarks:opt(b,"remarks")};}
+export function validateUpdateBatchDto(x:unknown){const b=rec(x);return{openingDate:opt(b,"openingDate"),remarks:opt(b,"remarks")};}
+export function validateCreateLineDto(x:unknown){const b=rec(x);return{accountId:req(b,"accountId"),partyId:opt(b,"partyId"),debit:num(b,"debit"),credit:num(b,"credit"),remarks:opt(b,"remarks")};}
+export function validateUpdateLineDto(x:unknown){const b=rec(x);return{accountId:req(b,"accountId"),partyId:opt(b,"partyId"),debit:num(b,"debit"),credit:num(b,"credit"),remarks:opt(b,"remarks")};}

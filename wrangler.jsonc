@@ -40,8 +40,12 @@
   ],
 
   "vars": {
-    "JWT_SECRET": "local-dev-change-this-later"
-  }
+  "MAX_UPLOAD_BYTES": "26214400"
+},
+
+  "triggers": {
+  "crons": ["0 * * * *"]
+},
 
   /**
    * Smart Placement
